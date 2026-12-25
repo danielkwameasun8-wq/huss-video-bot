@@ -5,8 +5,10 @@ Or with the bpy module (pip install bpy):   python render_scene.py --beat beat.j
 
 Beat JSON fields (all optional except text, which is ignored here):
   camera:  wide | closeup | action | board | aerial | versus | rival_closeup   (default wide)
+  hero:    {"look": {"hat": null, "hair": "#1c1c1c", "top": "#17191f", ...}}  (default red beanie)
   rival:   true or {"action": ..., "emotion": ..., "look": {"top": "#hex", "hair": "#hex", "hat": "#hex", "long_hair": true}}
            puts a second character next to the narrator (needed for versus / rival_closeup)
+  extras:  additional characters with x, y, action, emotion, and a look object
   action:  idle | walk | talk | shock | sad | celebrate | work (locked in)   (default idle)
   emotion: neutral | happy | sad | shock | love | focused (default neutral; focused for work)
   crowd:   true to fill the street with townspeople
@@ -244,7 +246,7 @@ class Rig:
 
 
 def make_character(name, pos, skin="#f0c39b", hat="#d6312f", top="#2b2f3a", pants="#3d4f6e",
-                   shoes="#1e1f24", hair=None, scale=1.0, face_dir=0.0, long_hair=False):
+                   shoes="#1e1f24", hair=None, scale=1.0, face_dir=0.0, long_hair=False, backpack=None):
     r = Rig()
     r.root = empty(name, pos)
     r.root.scale = (scale,) * 3
@@ -259,6 +261,9 @@ def make_character(name, pos, skin="#f0c39b", hat="#d6312f", top="#2b2f3a", pant
         r.legs.append(leg)
     r.torso = box(name + "torso", (0.84, 0.46, 0.95), (0, 0, 0.93), TP, origin="bottom", parent=r.root, bevel=0.04)
     box(name + "hood", (0.62, 0.16, 0.34), (0, 0.27, 0.78), TP, parent=r.torso, bevel=0.04)
+    if backpack:
+        pack = mat("pack" + backpack, srgb(backpack), 0.85)
+        box(name + "backpack", (0.56, 0.3, 0.68), (0, 0.34, 1.38), pack, parent=r.root, bevel=0.04)
     box(name + "pocket", (0.5, 0.03, 0.22), (0, -0.235, 0.22), mat("pk" + top, [c * 0.7 for c in srgb(top)], 0.9),
         parent=r.torso)
     for sx in (-0.1, 0.1):
@@ -429,7 +434,12 @@ rival_cfg = BEAT.get("rival")
 if rival_cfg is True:
     rival_cfg = {}
 hx0 = -0.9 if rival_cfg is not None else 0.6
-hero = make_character("hero", (hx0, 2.0, 0.16))
+hero_look = BEAT.get("hero", {}).get("look", {})
+hero = make_character("hero", (hx0, 2.0, 0.16), skin=hero_look.get("skin", "#f0c39b"),
+                      hat=hero_look.get("hat", "#d6312f"), top=hero_look.get("top", "#2b2f3a"),
+                      pants=hero_look.get("pants", "#3d4f6e"), shoes=hero_look.get("shoes", "#1e1f24"),
+                      hair=hero_look.get("hair"), long_hair=bool(hero_look.get("long_hair", False)),
+                      backpack=hero_look.get("backpack"))
 hero_start = (hx0, 2.0 if action == "walk" else 0.0, 0.16)
 hero_path = animate(hero, action, emotion, hero_start)
 rival_path = None
@@ -437,10 +447,25 @@ if rival_cfg is not None:
     look = rival_cfg.get("look", {})
     rival = make_character("rival", (0.95, 0.0, 0.16), skin=look.get("skin", "#d9a273"), hat=look.get("hat"),
                            top=look.get("top", "#2f9c8f"), pants=look.get("pants", "#2a2a30"),
-                           hair=look.get("hair", "#2b1a12"), long_hair=bool(look.get("long_hair", False)))
+                           shoes=look.get("shoes", "#1e1f24"), hair=look.get("hair", "#2b1a12"),
+                           long_hair=bool(look.get("long_hair", False)), backpack=look.get("backpack"))
     ra = rival_cfg.get("action", "idle")
     rival_path = animate(rival, ra, rival_cfg.get("emotion", "happy" if ra == "celebrate" else "neutral"),
                          (0.95, 2.0 if ra == "walk" else 0.0, 0.16), phase=1.7)
+
+extra_paths = []
+for i, cfg in enumerate(BEAT.get("extras", [])):
+    look = cfg.get("look", {})
+    x, y = float(cfg.get("x", -2.2 + i * 1.4)), float(cfg.get("y", 0.8))
+    rig = make_character("extra%d" % i, (x, y, 0.16), skin=look.get("skin", "#d9a273"),
+                         hat=look.get("hat"), top=look.get("top", "#2f9c8f"),
+                         pants=look.get("pants", "#2a2a30"), shoes=look.get("shoes", "#1e1f24"),
+                         hair=look.get("hair", "#2b1a12"), long_hair=bool(look.get("long_hair", False)),
+                         backpack=look.get("backpack"))
+    ea = cfg.get("action", "idle")
+    path = animate(rig, ea, cfg.get("emotion", "happy" if ea == "celebrate" else "neutral"),
+                   (x, y, 0.16), phase=2.3 + i)
+    extra_paths.append(path)
 
 # crowd
 rc = random.Random(SEED * 31 + 5)

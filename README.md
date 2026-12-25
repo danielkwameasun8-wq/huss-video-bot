@@ -45,6 +45,8 @@ The same release also has `cover.jpg` (first frame, for the thumbnail) and `outp
 | `crowd` | `true` fills the street with townspeople (`crowd_action`: `walk`, `idle`, `celebrate`) | `false` |
 | `board` | text on a chalkboard sign: `"3 + 4 × 2"` or `{"lines": [...], "highlight": "..."}` | none |
 | `rival` | `true` or `{"action", "emotion", "look": {"top": "#7b4fa8", "hair": "#2b1a12", "long_hair": true}}`: a second character next to the narrator | none |
+| `hero` | top-level `{"look": {"hat": null, "hair": "#1c1c1c", "top": "#17191f", "pants": "#202124", "shoes": "#111111", "backpack": "#242424"}}` customizes the narrator consistently across beats; omit it to keep the default red beanie look | default narrator |
+| `extras` | per-beat list of extra characters, each with `x`, `y`, `action`, `emotion`, and a `look` using the same color keys as `rival` | none |
 | `vote` | `{"question": "Who's right?", "left": "Me: 11", "right": "Maya: 14"}`: question at the top and a name tag under each character (use with `versus`) | none |
 | `huss` | `true` plays the huss after this beat: use it only on "locked in" moments (someone working, practicing, solving under pressure), usually with `"action": "work"` | `false` |
 | `pause` | extra seconds of silence after the beat | `0` |

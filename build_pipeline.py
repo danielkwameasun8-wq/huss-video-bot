@@ -327,6 +327,8 @@ def prepare(story_path, work, fake=False):
         scene_beat = {k: v for k, v in b.items() if k not in ("text",)}
         scene_beat.setdefault("town_seed", town_seed)
         scene_beat.setdefault("seed", i + 1)
+        if "hero" in story:
+            scene_beat.setdefault("hero", story["hero"])
         segments.append({"index": i, "kind": "beat", "text": text, "duration": dur, "frames": nframes,
                          "start": t_cursor, "scene": scene_beat})
         t_cursor += dur
