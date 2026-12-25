@@ -1,0 +1,77 @@
+{
+  "title": "Kojo's Saturday Study Session",
+  "town_seed": 25,
+  "huss": "clip",
+  "beats": [
+    {
+      "text": "In this town, Saturdays are for chilling. Nobody opens a laptop.",
+      "camera": "wide",
+      "action": "walk",
+      "crowd": true,
+      "crowd_action": "walk"
+    },
+    {
+      "text": "Music drifts from the food spot. Friends laugh on the steps.",
+      "camera": "aerial",
+      "crowd": true,
+      "crowd_action": "idle"
+    },
+    {
+      "text": "Kojo studies computer engineering at *GCTU*. His backpack stays open.",
+      "camera": "closeup",
+      "action": "talk"
+    },
+    {
+      "text": "He hears the jokes. One stubborn line of code keeps him there.",
+      "camera": "wide",
+      "action": "idle",
+      "crowd": true,
+      "crowd_action": "celebrate"
+    },
+    {
+      "text": "He checks each step, traces the loop, and tries again.",
+      "camera": "board",
+      "action": "work",
+      "emotion": "focused",
+      "board": {
+        "lines": [
+          "while i < 5",
+          "i = i + 1"
+        ],
+        "highlight": "i < 5"
+      }
+    },
+    {
+      "text": "Outside, the crew keeps chilling. Kojo stays with the screen.",
+      "camera": "closeup",
+      "action": "work",
+      "emotion": "focused",
+      "huss": true
+    },
+    {
+      "text": "One small fix. It runs. He shuts the laptop.",
+      "camera": "action",
+      "action": "celebrate",
+      "emotion": "happy"
+    },
+    {
+      "text": "The music's still going. Kojo finally joins his friends.",
+      "camera": "wide",
+      "action": "walk",
+      "crowd": true,
+      "crowd_action": "celebrate"
+    },
+    {
+      "text": "Tomorrow can wait. Right now, he's off the clock.",
+      "camera": "closeup",
+      "action": "idle",
+      "emotion": "happy"
+    }
+  ],
+  "end_card": {
+    "head": "Kojo's study break",
+    "sub": "Computer engineering · GCTU",
+    "button": "One more line →",
+    "duration": 3
+  }
+}
