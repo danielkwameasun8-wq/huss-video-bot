@@ -2,7 +2,7 @@
   "title": "At GCTU, Everybody Chills Except Me",
   "town_seed": 25,
   "voice": "en-NG-AbeoNeural",
-  "rate": "+0%",
+  "rate": "+15%",
   "huss": "clip",
   "hero": {
     "look": {
@@ -23,7 +23,6 @@
       "action": "walk",
       "crowd": true,
       "crowd_action": "walk",
-      "pause": 1.12
     },
     {
       "text": "Any student who failed the examination had to carry every student's bag for an entire year. Someone shouted, \"A whole year?!\"",
@@ -38,13 +37,11 @@
       },
       "crowd": true,
       "crowd_action": "idle",
-      "pause": 1.12
     },
     {
       "text": "Among them was Kojo, a nineteen-year-old Level One Hundred Computer Engineering student at GCTU. His dream was simple: survive university.",
       "camera": "closeup",
       "action": "talk",
-      "pause": 1.12
     },
     {
       "text": "Kojo promised, \"This semester, nobody will embarrass me.\" But Yaw relaxed on a bench and said, \"University is actually easy.\"",
@@ -84,7 +81,6 @@
       ],
       "crowd": true,
       "crowd_action": "idle",
-      "pause": 1.12
     },
     {
       "text": "Then there was Ama. Every time Kojo asked if she'd studied, she said, \"Me? I haven't even opened my books.\"",
@@ -103,7 +99,6 @@
           "backpack": "#ef75af"
         }
       },
-      "pause": 1.12
     },
     {
       "text": "Yaw had another strategy: sleep now, panic later. Kojo asked if he was studying. Yaw mumbled, \"God is in control.\"",
@@ -122,14 +117,12 @@
           "backpack": "#848a91"
         }
       },
-      "pause": 1.12
     },
     {
       "text": "While everyone had fun, Kojo spent his evenings in the library. He groaned, \"Programming, mathematics, physics. Ei, who designed this semester?\"",
       "camera": "closeup",
       "action": "work",
       "emotion": "focused",
-      "pause": 1.12
     },
     {
       "text": "Every night, Kojo studied like his life depended on it. \"Huss, huss, huss! We move!\"",
@@ -137,7 +130,6 @@
       "action": "work",
       "emotion": "focused",
       "huss": true,
-      "pause": 0.3
     },
     {
       "text": "One Friday evening, his friends decided he'd suffered enough. Ama called, \"Kojo, come out with us!\" Yaw added, \"Leave those books. Life is short!\"",
@@ -175,7 +167,6 @@
           }
         }
       ],
-      "pause": 1.12
     },
     {
       "text": "For the first time, Kojo considered abandoning his books. \"Maybe just one night won't hurt.\" Ama smiled. \"Exactly!\"",
@@ -195,14 +186,12 @@
           "backpack": "#ef75af"
         }
       },
-      "pause": 1.12
     },
     {
       "text": "Then Kojo remembered the rule. He turned back and declared, \"I am NOT carrying thirty people's bags.\"",
       "camera": "closeup",
       "action": "talk",
       "emotion": "focused",
-      "pause": 1.12
     },
     {
       "text": "Three days before the examination, the campus started panicking. A student yelled, \"The exam timetable is out!\" Kojo checked every date.",
@@ -210,14 +199,12 @@
       "action": "shock",
       "crowd": true,
       "crowd_action": "idle",
-      "pause": 1.12
     },
     {
       "text": "The night before Kojo's biggest study session, disaster struck. The lights went out. He stared into the dark. \"Wait... what?\"",
       "camera": "closeup",
       "action": "shock",
       "emotion": "shock",
-      "pause": 1.12
     },
     {
       "text": "The whole neighbourhood lost electricity, and Kojo still had chapters to finish. Phone flashlights blinked outside. \"ECG, please, not today!\"",
@@ -225,14 +212,12 @@
       "action": "sad",
       "crowd": true,
       "crowd_action": "idle",
-      "pause": 1.12
     },
     {
       "text": "But Kojo was a Computer Engineering student. Giving up wasn't in the programme. He grabbed a bicycle. \"If power won't come, I'll make my own!\"",
       "camera": "action",
       "action": "work",
       "emotion": "focused",
-      "pause": 1.12
     },
     {
       "text": "That night, Kojo became a human power station. He pedalled hard and shouted, \"Huss! Huss! Huss!\"",
@@ -240,7 +225,6 @@
       "action": "work",
       "emotion": "focused",
       "huss": true,
-      "pause": 0.3
     },
     {
       "text": "Just when things worked, his laptop joined the opposition. The screen flashed, \"One percent battery.\" Kojo sighed, \"You cannot be serious.\"",
@@ -255,7 +239,6 @@
         ],
         "highlight": "1 PERCENT"
       },
-      "pause": 1.12
     },
     {
       "text": "As if that wasn't enough, the rain started. Kojo's notes slid toward a puddle. He ran outside yelling, \"My notes!\"",
@@ -263,14 +246,12 @@
       "action": "shock",
       "crowd": true,
       "crowd_action": "walk",
-      "pause": 1.12
     },
     {
       "text": "For the first time, Kojo felt like giving up. He'd studied for weeks, but everything was falling apart. \"Maybe I'm not going to make it.\"",
       "camera": "closeup",
       "action": "sad",
       "emotion": "sad",
-      "pause": 1.12
     },
     {
       "text": "At the worst moment, somebody knocked. Ama and Yaw came in, worried. Ama asked for help with complex numbers. Kojo raised an eyebrow.",
@@ -308,7 +289,6 @@
           }
         }
       ],
-      "pause": 1.12
     },
     {
       "text": "Ama admitted, \"I don't understand complex numbers.\" Kojo asked, \"I thought you hadn't opened your books?\" She looked away.",
@@ -327,7 +307,6 @@
           "backpack": "#ef75af"
         }
       },
-      "pause": 1.12
     },
     {
       "text": "Yaw confessed he'd slept through the semester. \"Bro, what is a variable?\" Kojo blinked. \"Yaw, please tell me you're joking.\"",
@@ -346,7 +325,6 @@
           "backpack": "#848a91"
         }
       },
-      "pause": 1.12
     },
     {
       "text": "Kojo could have sent them away. Instead he said, \"Fine. We're studying together. But nobody is sleeping!\"",
@@ -384,7 +362,6 @@
           }
         }
       ],
-      "pause": 1.12
     },
     {
       "text": "That night, the three friends actually studied. Ama understood the maths. Yaw found a variable. Kojo warned, \"Don't celebrate yet!\"",
@@ -425,7 +402,6 @@
       ],
       "crowd": true,
       "crowd_action": "idle",
-      "pause": 1.12
     },
     {
       "text": "Finally, examination morning arrived. Yaw clutched his stomach and groaned, \"Guys, my stomach is doing something.\"",
@@ -465,7 +441,6 @@
       ],
       "crowd": true,
       "crowd_action": "walk",
-      "pause": 1.12
     },
     {
       "text": "Outside the hall, nobody was laughing. Ama worried she'd forget everything. Kojo told her, \"Just breathe. We've got this.\"",
@@ -505,7 +480,6 @@
       ],
       "crowd": true,
       "crowd_action": "idle",
-      "pause": 1.12
     },
     {
       "text": "The papers were distributed. The clock started ticking. The invigilator said, \"You may begin.\" The whole semester sat in front of Kojo.",
@@ -513,14 +487,12 @@
       "action": "idle",
       "crowd": true,
       "crowd_action": "idle",
-      "pause": 1.12
     },
     {
       "text": "While other students struggled, Kojo answered like his future depended on it. \"Question one? Easy. Question two? Bring it!\"",
       "camera": "action",
       "action": "work",
       "emotion": "focused",
-      "pause": 1.12
     },
     {
       "text": "After the examination, Kojo walked out feeling like a champion. Ama asked, \"What index number did you write?\" He said, \"Mine, obviously.\"",
@@ -540,14 +512,12 @@
           "backpack": "#ef75af"
         }
       },
-      "pause": 1.12
     },
     {
       "text": "Three weeks later, the results came out. Kojo had one of the highest marks. But when he checked the number, he shouted, \"This is not my index number!\" The student whose number he wrote had not attended a single lecture. Part two coming: whose result did Kojo just collect?",
       "camera": "closeup",
       "action": "shock",
       "emotion": "shock",
-      "pause": 1.12
     }
   ],
   "end_card": {
